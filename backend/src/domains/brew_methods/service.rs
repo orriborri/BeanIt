@@ -104,10 +104,14 @@ pub async fn delete_brew_method(pool: &SqlitePool, id: &str) -> Result<(), BrewM
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::repository::{init_db, init_test_db};
+    use crate::repository::init_test_db;
 
     async fn setup_test_db() -> SqlitePool {
         let pool = init_test_db().await;
+        sqlx::query("DELETE FROM brew_methods")
+            .execute(&pool)
+            .await
+            .expect("Failed to clear brew_methods table for test isolation");
         pool
     }
 

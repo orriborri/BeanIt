@@ -145,7 +145,7 @@ pub async fn delete_brew_method(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::repository::{init_db, init_test_db};
+    use crate::repository::init_test_db;
     use axum::{
         body::Body,
         http::{Request, StatusCode},
@@ -155,6 +155,10 @@ mod tests {
 
     async fn setup_test_app() -> Router {
         let pool = init_test_db().await;
+        sqlx::query("DELETE FROM brew_methods")
+            .execute(&pool)
+            .await
+            .expect("Failed to clear brew_methods table for test isolation");
 
         Router::new()
             .route("/api/brew-methods", axum::routing::post(create_brew_method))
@@ -315,6 +319,10 @@ mod tests {
     #[tokio::test]
     async fn test_full_crud_cycle_integration() {
         let pool = init_test_db().await;
+        sqlx::query("DELETE FROM brew_methods")
+            .execute(&pool)
+            .await
+            .expect("Failed to clear brew_methods table for test isolation");
 
         let app = Router::new()
             .route("/api/brew-methods", axum::routing::post(create_brew_method))

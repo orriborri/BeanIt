@@ -81,10 +81,14 @@ pub async fn delete_brew_method(pool: &SqlitePool, id: &str) -> Result<u64, sqlx
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::repository::{init_db, init_test_db};
+    use crate::repository::init_test_db;
 
     async fn setup_test_db() -> SqlitePool {
         let pool = init_test_db().await;
+        sqlx::query("DELETE FROM brew_methods")
+            .execute(&pool)
+            .await
+            .expect("Failed to clear brew_methods table for test isolation");
         pool
     }
 
@@ -135,9 +139,11 @@ mod tests {
     async fn test_create_brew_method_generates_unique_ids() {
         let pool = setup_test_db().await;
         let request = create_test_request();
+        let mut second_request = create_test_request();
+        second_request.name = "V60 Second".to_string();
 
         let method1 = create_brew_method(&pool, request.clone()).await.unwrap();
-        let method2 = create_brew_method(&pool, request.clone()).await.unwrap();
+        let method2 = create_brew_method(&pool, second_request).await.unwrap();
 
         assert_ne!(method1.id, method2.id, "IDs should be unique");
 
