@@ -1,0 +1,578 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Coffee Brewing Tracker API",
+    "description": "API for tracking coffee brewing sessions",
+    "license": {
+      "name": ""
+    },
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/brew-methods": {
+      "get": {
+        "tags": [
+          "brew-methods"
+        ],
+        "summary": "Handler for GET /api/brew-methods - Get all brew methods",
+        "operationId": "get_brew_methods",
+        "responses": {
+          "200": {
+            "description": "List of brew methods",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrewMethodListResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "brew-methods"
+        ],
+        "summary": "Handler for POST /api/brew-methods - Create a new brew method",
+        "operationId": "create_brew_method",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateBrewMethodRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Brew method created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrewMethod"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/brew-methods/{id}": {
+      "get": {
+        "tags": [
+          "brew-methods"
+        ],
+        "summary": "Handler for GET /api/brew-methods/:id - Get a specific brew method by ID",
+        "operationId": "get_brew_method_by_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Brew method ID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Brew method found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BrewMethod"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Brew method not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "brew-methods"
+        ],
+        "summary": "Handler for DELETE /api/brew-methods/:id - Delete a brew method by ID",
+        "operationId": "delete_brew_method",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Brew method ID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Brew method deleted successfully"
+          },
+          "404": {
+            "description": "Brew method not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/grinders": {
+      "get": {
+        "tags": [
+          "grinders"
+        ],
+        "summary": "Handler for GET /api/grinders - Get all grinders",
+        "operationId": "get_grinders",
+        "responses": {
+          "200": {
+            "description": "List of grinders",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GrinderListResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "grinders"
+        ],
+        "summary": "Handler for POST /api/grinders - Create a new grinder",
+        "operationId": "create_grinder",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateGrinderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Grinder created successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Grinder"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/grinders/{id}": {
+      "get": {
+        "tags": [
+          "grinders"
+        ],
+        "summary": "Handler for GET /api/grinders/:id - Get a specific grinder by ID",
+        "operationId": "get_grinder_by_id",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Grinder ID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Grinder found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Grinder"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Grinder not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "grinders"
+        ],
+        "summary": "Handler for DELETE /api/grinders/:id - Delete a grinder by ID",
+        "operationId": "delete_grinder",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Grinder ID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Grinder deleted successfully"
+          },
+          "404": {
+            "description": "Grinder not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BrewMethod": {
+        "type": "object",
+        "description": "Represents a brew method stored in the database",
+        "required": [
+          "id",
+          "name",
+          "createdAt"
+        ],
+        "properties": {
+          "brewerId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "BrewMethodListResponse": {
+        "type": "object",
+        "description": "Response containing a list of brew methods",
+        "required": [
+          "brewMethods"
+        ],
+        "properties": {
+          "brewMethods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BrewMethod"
+            }
+          }
+        }
+      },
+      "CreateBrewMethodRequest": {
+        "type": "object",
+        "description": "Request payload for creating a new brew method",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "brewerId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "Pour-over method using Hario V60 dripper"
+          },
+          "name": {
+            "type": "string",
+            "example": "V60"
+          }
+        }
+      },
+      "CreateGrinderRequest": {
+        "type": "object",
+        "description": "Request payload for creating a new grinder",
+        "required": [
+          "name",
+          "brand",
+          "grinderType"
+        ],
+        "properties": {
+          "brand": {
+            "type": "string",
+            "example": "Comandante"
+          },
+          "grinderType": {
+            "type": "string",
+            "example": "Manual"
+          },
+          "name": {
+            "type": "string",
+            "example": "C40 MK4"
+          },
+          "scaleMax": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "40"
+          },
+          "scaleMin": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "0"
+          },
+          "scaleType": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "step"
+          }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "description": "Standard error response structure",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "details": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "error": {
+            "type": "string"
+          }
+        }
+      },
+      "Grinder": {
+        "type": "object",
+        "description": "Represents a grinder stored in the database",
+        "required": [
+          "id",
+          "name",
+          "brand",
+          "grinderType",
+          "createdAt"
+        ],
+        "properties": {
+          "brand": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "grinderType": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "scaleMax": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scaleMin": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scaleType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "GrinderListResponse": {
+        "type": "object",
+        "description": "Response containing a list of grinders",
+        "required": [
+          "grinders"
+        ],
+        "properties": {
+          "grinders": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Grinder"
+            }
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "grinders",
+      "description": "Grinder management endpoints"
+    },
+    {
+      "name": "brew-methods",
+      "description": "Brew method management endpoints"
+    }
+  ]
+}

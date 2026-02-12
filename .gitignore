@@ -1,0 +1,3 @@
+
+# Prevent nested repo metadata
+backend/.git/

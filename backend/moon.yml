@@ -1,0 +1,45 @@
+# Backend project tasks
+
+fileGroups:
+  sources:
+    - 'src/**/*'
+    - 'migrations/**/*'
+    - 'Cargo.toml'
+    - 'Cargo.lock'
+
+tasks:
+  build:
+    command: 'cargo build'
+    inputs:
+      - '@group(sources)'
+    outputs:
+      - 'target/debug/coffee-brewing-backend'
+
+  test:
+    command: 'cargo test'
+    deps:
+      - '~:build'
+    inputs:
+      - '@group(sources)'
+
+  generate-openapi:
+    command: 'cargo run --bin generate-openapi'
+    deps:
+      - '~:build'
+    inputs:
+      - '@group(sources)'
+    outputs:
+      - 'openapi.json'
+
+  dev:
+    command: 'cargo run'
+    local: true
+    options:
+      persistent: true
+
+  # Watch mode using cargo-watch (for local dev)
+  watch:
+    command: 'cargo watch -x run'
+    local: true
+    options:
+      persistent: true
