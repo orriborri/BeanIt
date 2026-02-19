@@ -15,6 +15,22 @@
       "disabled": false,
       "autoApprove": [],
       "disabledTools": []
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest"],
+      "env": {},
+      "disabled": false,
+      "autoApprove": [],
+      "disabledTools": []
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@executeautomation/playwright-mcp-server"],
+      "env": {},
+      "disabled": false,
+      "autoApprove": [],
+      "disabledTools": []
     }
   }
 }

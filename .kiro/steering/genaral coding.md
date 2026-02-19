@@ -1,9 +1,13 @@
 ---
 inclusion: always
 ---
+use tdd
 
 # General Coding Guidelines
-
+we shouls follow SOLID codeing princples
+We should reuse code as much as possible
+we should use coi
+file that is over 300 rows are often too large
 ## Core Principles
 
 - Write self-explanatory code where names and structure reveal intent

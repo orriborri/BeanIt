@@ -1061,7 +1061,7 @@ mod tests {
 }
 
 /// Represents a coffee bean stored in the database
-#[derive(Debug, Clone, Serialize, Deserialize, FromRow, TS)]
+#[derive(Debug, Clone, Serialize, Deserialize, FromRow, TS, utoipa::ToSchema)]
 #[ts(export, export_to = "../types/")]
 #[serde(rename_all = "camelCase")]
 pub struct CoffeeBean {
@@ -1074,7 +1074,7 @@ pub struct CoffeeBean {
 }
 
 /// Request payload for creating a new coffee bean
-#[derive(Debug, Clone, Deserialize, TS)]
+#[derive(Debug, Clone, Deserialize, TS, utoipa::ToSchema)]
 #[ts(export, export_to = "../types/")]
 #[serde(rename_all = "camelCase")]
 pub struct CreateCoffeeBeanRequest {
@@ -1121,7 +1121,7 @@ impl CreateCoffeeBeanRequest {
 }
 
 /// Response containing a list of coffee beans
-#[derive(Debug, Serialize, Deserialize, TS)]
+#[derive(Debug, Serialize, Deserialize, TS, utoipa::ToSchema)]
 #[ts(export, export_to = "../types/")]
 #[serde(rename_all = "camelCase")]
 pub struct CoffeeBeanListResponse {

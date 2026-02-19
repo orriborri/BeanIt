@@ -2,7 +2,7 @@
 inclusion: fileMatch
 fileMatchPattern: ['**/*.rs', '**/Cargo.toml']
 ---
-We should export the api types for type scirpt
+
 # Rust Backend Guidelines
 
 ## Architecture
@@ -12,6 +12,7 @@ Layered architecture with clear separation:
 - **Services** (`src/services/`): Business logic and validation
 - **Repository** (`src/repository/`): Database operations with SQLx
 - **Models** (`src/models/`): Shared data structures
+- **OpenAPI** (`src/openapi.rs`): API documentation configuration
 
 Each layer exports public interfaces via `mod.rs`, re-exported through `lib.rs`.
 
@@ -57,6 +58,15 @@ Each layer exports public interfaces via `mod.rs`, re-exported through `lib.rs`.
 - Use `tower-http` middleware (CORS, tracing)
 - Server binding: `127.0.0.1:3001`
 
+## OpenAPI Documentation
+
+- Add `utoipa::ToSchema` derive to all API models
+- Add `#[utoipa::path(...)]` annotations to all handlers
+- Document request/response types and status codes
+- Use `#[schema(example = "...")]` for better documentation
+- Register all paths and schemas in `src/openapi.rs`
+- OpenAPI spec served at `/api/openapi.json`
+
 ## Serialization
 
 - Derive `Serialize` and `Deserialize` for API types
@@ -87,3 +97,4 @@ Patterns:
 - `uuid` - ID generation (features: v4, serde)
 - `chrono` - Timestamps (feature: serde)
 - `tower-http` - Middleware (feature: cors)
+- `utoipa` - OpenAPI spec generation (features: axum_extras, chrono, uuid)

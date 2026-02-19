@@ -3,53 +3,98 @@ inclusion: fileMatch
 fileMatchPattern: ['**/*.ts', '**/*.tsx', '**/*.js', '**/*.jsx']
 ---
 
-# TypeScript & Next.js Guidelines
+# TypeScript Guidelines
 
-## Core Principles
+## Type System
 
-- Treat all lint warnings as errors
-- Follow strict TypeScript best practices
-- Use `pnpm` as package manager
+**Critical**: Use OpenAPI-generated types - never create manual types for backend models.
+
+- Import types from `frontend/types/api.ts` (generated from OpenAPI spec)
+- Enable strict mode in `tsconfig.json`
+- Avoid `any` - use `unknown` for uncertain types
+- Use discriminated unions for complex state
+- Explicit return types on all exported functions
 
 ## Code Style
 
-- Functional components with hooks only (no class components)
 - `const` over `let`, never `var`
-- Explicit return types on all functions
-- Optional chaining (`?.`) and nullish coalescing (`??`) preferred
-- Avoid `any` - use `unknown` when type is uncertain
+- Optional chaining (`?.`) and nullish coalescing (`??`) over manual checks
+- Functional programming patterns preferred
+- Treat lint warnings as errors
 
 ## Next.js 14 App Router
 
-- Server Components by default - add `'use client'` only when necessary (interactivity, hooks, browser APIs)
-- Route handlers: `app/api/[route]/route.ts`
-- Data fetching: `async/await` in Server Components
-- Loading states: `loading.tsx` files
-- Error handling: `error.tsx` boundaries
+**Server Components by default** - only add `'use client'` when needed:
+- User interactivity (onClick, onChange)
+- React hooks (useState, useEffect)
+- Browser APIs (localStorage, window)
 
-## Type Safety
+**File conventions**:
+- Routes: `app/[route]/page.tsx`
+- API handlers: `app/api/[route]/route.ts`
+- Loading states: `loading.tsx`
+- Error boundaries: `error.tsx`
 
-- Define interfaces for API responses matching backend Rust models
-- Export shared types from `types.ts` files
-- Use discriminated unions for complex state
-- Strict mode enabled
+**Data fetching**: Use `async/await` in Server Components, fetch directly in component body.
 
 ## API Integration
 
-- Backend URL: `http://localhost:3001`
-- Always validate response status before parsing JSON
-- Handle network errors with user-friendly feedback
-- Use proper error boundaries
+**Use the type-safe API client** - never use raw fetch for backend calls.
+
+```typescript
+import { api } from '@/lib/api-client';
+import type { paths } from '@/types/api';
+
+// GET request - fully typed
+const { data, error } = await api.GET('/api/grinders');
+if (error) {
+  // Handle error
+}
+// data is typed as GrinderListResponse
+
+// POST request - typed body
+const { data, error } = await api.POST('/api/grinders', {
+  body: {
+    name: 'C40 MK4',
+    brand: 'Comandante',
+    grinderType: 'Manual',
+    scaleType: 'step',
+    scaleMin: '0',
+    scaleMax: '40'
+  }
+});
+
+// DELETE request
+const { error } = await api.DELETE('/api/grinders/{id}', {
+  params: { path: { id: grinderId } }
+});
+```
+
+**Benefits**:
+- Full TypeScript autocomplete for all endpoints
+- Compile-time errors for invalid requests
+- Types stay in sync with backend automatically
+
+**Regenerate types after backend changes**:
+```bash
+node generate-api.js
+# or
+moon run api:generate
+```
 
 ## Styling
 
-- Tailwind utility classes only (no inline styles)
-- Mobile-first responsive design (`sm:`, `md:`, `lg:` breakpoints)
-- Semantic Tailwind color names
-- Clean, readable component markup
+Tailwind CSS only - no inline styles or CSS modules.
+
+- Mobile-first: base styles for mobile, then `sm:`, `md:`, `lg:` breakpoints
+- Semantic color names: `bg-blue-500`, `text-gray-700`
+- Utility classes over custom CSS
 
 ## Testing
 
-- Playwright E2E tests for critical user flows
-- Test API integration and error states
-- Verify responsive behavior across viewports 
+Playwright E2E tests for user workflows:
+- Full user journeys through UI
+- API integration and error states
+- Responsive behavior across viewports
+
+Run tests: `npx playwright test`
